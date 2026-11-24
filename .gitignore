@@ -1,0 +1,21 @@
+# Build output
+target/
+bin/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Local tooling state
+.hallmark/
+.github/modernize/
+
+# Local secrets
+.env
+src/main/resources/db.properties
+
+# Old console starter (contains hardcoded credentials) and stray local jar
+src/App.java
+src/util/
+lib/

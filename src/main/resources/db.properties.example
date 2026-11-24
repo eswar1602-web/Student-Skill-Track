@@ -1,0 +1,6 @@
+# Copy to db.properties (same folder) and fill in your MySQL settings.
+# db.properties is git-ignored. Environment variables SKILLTRACK_DB_URL,
+# SKILLTRACK_DB_USER and SKILLTRACK_DB_PASSWORD override these values.
+db.url=jdbc:mysql://localhost:3306/skilltrack
+db.user=root
+db.password=

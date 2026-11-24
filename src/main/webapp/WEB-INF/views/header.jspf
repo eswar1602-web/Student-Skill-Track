@@ -1,0 +1,23 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="route" value="${requestScope['jakarta.servlet.forward.servlet_path']}"/>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><c:if test="${not empty pageTitle}"><c:out value="${pageTitle}"/> | </c:if>SkillTrack</title>
+<meta name="description" content="SkillTrack compares the skills you have with the skills your target career needs, and ranks what to learn next.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="${ctx}/css/style.css"></head>
+<body class="${empty sessionScope.student ? 'is-public' : 'is-app'}">
+<a class="skip" href="#main">Skip to content</a>
+<c:choose><c:when test="${not empty sessionScope.student}">
+<header class="bar"><div class="container bar__inner">
+<a class="wordmark" href="${ctx}/dashboard" aria-label="SkillTrack, dashboard"<c:if test="${route == '/dashboard'}"> aria-current="page"</c:if>>SkillTrack</a>
+<nav class="tabs" aria-label="Main"><a href="${ctx}/skills"<c:if test="${route == '/skills'}"> aria-current="page"</c:if>>Skills</a><a href="${ctx}/career"<c:if test="${route == '/career'}"> aria-current="page"</c:if>>Career</a><a href="${ctx}/skill-gap"<c:if test="${route == '/skill-gap'}"> aria-current="page"</c:if>>Skill Gap</a><a href="${ctx}/assessments"<c:if test="${route == '/assessments'}"> aria-current="page"</c:if>>Assessments</a></nav>
+<div class="bar__user"><span class="live" id="live-status" hidden><span class="live__dot" aria-hidden="true"></span><span id="live-count">1</span> online</span><span class="bar__name"><c:out value="${sessionScope.student.name}"/></span><form action="${ctx}/logout" method="post"><input type="hidden" name="_csrf" value="${sessionScope.csrfToken}"><button type="submit" class="link-button">Logout</button></form></div>
+</div></header>
+</c:when><c:otherwise>
+<header class="bar bar--public"><div class="container bar__inner"><a class="wordmark" href="${ctx}/dashboard" aria-label="SkillTrack, home">SkillTrack</a></div></header>
+</c:otherwise></c:choose>
+<main id="main" class="container page"><c:if test="${not empty sessionScope.flash}"><div class="flash" role="status"><c:out value="${sessionScope.flash}"/></div><c:remove var="flash" scope="session"/></c:if><c:if test="${not empty error}"><div class="error" role="alert"><c:out value="${error}"/></div></c:if>
