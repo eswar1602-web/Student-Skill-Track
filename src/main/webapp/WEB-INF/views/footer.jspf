@@ -1,0 +1,32 @@
+</main>
+<c:if test="${not empty sessionScope.student}">
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script>
+// Live updates over a WebSocket (server: websocket.LiveEndpoint at /live).
+(function () {
+  var status = document.getElementById('live-status'), countEl = document.getElementById('live-count'), toasts = document.getElementById('toasts');
+  var retry = 1000;
+  function toast(text) {
+    var el = document.createElement('div'); el.className = 'toast'; el.textContent = text;
+    toasts.appendChild(el); setTimeout(function () { el.remove(); }, 5000);
+  }
+  function connect() {
+    var url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '${ctx}/live';
+    var ws = new WebSocket(url);
+    ws.onopen = function () { retry = 1000; status.hidden = false; };
+    ws.onmessage = function (e) {
+      var msg = JSON.parse(e.data);
+      if (msg.type === 'online') countEl.textContent = msg.count;
+      else if (msg.type === 'activity') toast(msg.text);
+    };
+    ws.onclose = function (e) {
+      status.hidden = true;
+      if (e.code === 1008) return; // policy violation = not logged in; don't retry
+      setTimeout(connect, retry); retry = Math.min(retry * 2, 30000);
+    };
+  }
+  if ('WebSocket' in window) connect();
+})();
+</script>
+</c:if>
+</body></html>

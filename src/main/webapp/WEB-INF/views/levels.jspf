@@ -1,0 +1,10 @@
+<div class="levels">
+  <h2 id="levels-title" class="levels__title">What the levels mean</h2>
+  <dl class="levels__list">
+    <div class="levels__row" style="--v:1"><dt class="measured">1</dt><dd><span class="levels__name">Beginner</span><span class="meter" aria-hidden="true"><span class="meter__you"></span></span></dd></div>
+    <div class="levels__row" style="--v:2"><dt class="measured">2</dt><dd><span class="levels__name">Basic</span><span class="meter" aria-hidden="true"><span class="meter__you"></span></span></dd></div>
+    <div class="levels__row" style="--v:3"><dt class="measured">3</dt><dd><span class="levels__name">Working knowledge</span><span class="meter" aria-hidden="true"><span class="meter__you"></span></span></dd></div>
+    <div class="levels__row" style="--v:4"><dt class="measured">4</dt><dd><span class="levels__name">Advanced</span><span class="meter" aria-hidden="true"><span class="meter__you"></span></span></dd></div>
+    <div class="levels__row" style="--v:5"><dt class="measured">5</dt><dd><span class="levels__name">Expert</span><span class="meter" aria-hidden="true"><span class="meter__you"></span></span></dd></div>
+  </dl>
+</div>
